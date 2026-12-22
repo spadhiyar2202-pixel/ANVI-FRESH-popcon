@@ -1,0 +1,111 @@
+<resources>
+    <string name="app_name">ANVI FRESH</string>
+    <string name="brand_title">ANVI FRESH</string>
+    <string name="brand_subtitle">પોપકોર્ન એન્ડ મુખવાસ • પાલનપુર</string>
+    <string name="brand_badge_line">પોપકોર્ન &amp; મુખવાસ</string>
+    <string name="brand_tagline">શુભ પ્રસંગો માટે તાજા અને ગરમાગરમ પોપકોર્ન</string>
+    <string name="btn_new_order">નવો ઓર્ડર</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_new">નવો ઓર્ડર</string>
+    <string name="nav_orders">ઓર્ડર બુક</string>
+    <string name="nav_material">મટીરીયલ</string>
+    <string name="nav_dashboard">હિસાબ</string>
+
+    <!-- Section 1: New Order -->
+    <string name="sec_customer_title">ગ્રાહક અને પ્રસંગની વિગત</string>
+    <string name="lbl_customer_name">ઓર્ડર આપનારનું નામ</string>
+    <string name="hint_customer_name">દા.ત. પ્રકાશભાઈ પટેલ</string>
+    <string name="lbl_phone">મોબાઈલ નંબર</string>
+    <string name="hint_phone">98250 XXXXX</string>
+    <string name="lbl_event_date">પ્રસંગની તારીખ</string>
+    <string name="lbl_event_time">સમય</string>
+    <string name="lbl_guests">મહેમાનોની સંખ્યા (વ્યક્તિ)</string>
+    <string name="lbl_event_type">શુભ પ્રસંગ</string>
+    <string name="lbl_venue">સ્થળ</string>
+    <string name="hint_venue">દા.ત. ગણેશપુરા સમુહ લગ્ન ની વાડી પાલનપુર</string>
+    <string name="lbl_flavor">ફ્લેવર / આઈટમ</string>
+    <string name="lbl_rate">પ્રતિ વ્યક્તિ ભાવ (₹)</string>
+    <string name="lbl_advance">એડવાન્સ જમા (₹)</string>
+    <string name="lbl_lumpsum_calc_title">૨) ઉચક મજૂરી ગણતરી (૧ મહેમાન = ₹4)</string>
+    <string name="lbl_lumpsum_net">ઉચક મજૂરી - (મજૂરી + ગાડી + મશીન):</string>
+    <string name="lbl_total_bill">કુલ બિલ રકમ:</string>
+    <string name="lbl_raw_material_cost">રો-મટીરીયલ ખર્ચ:</string>
+    <string name="lbl_ops_cost">મજૂરી + ગાડી + મશીન:</string>
+    <string name="lbl_net_profit">ચોખ્ખો નફો (Net Profit):</string>
+    <string name="btn_preview_receipt">રસીદ જુઓ</string>
+    <string name="btn_save_order">ઓર્ડર સેવ કરો</string>
+
+    <!-- Section 2: Order Book -->
+    <string name="sec_orders_title">સેવ કરેલા ઓર્ડર (Order Book)</string>
+    <string name="hint_search_orders">ગ્રાહકનું નામ, મોબાઈલ કે ઓર્ડર નંબર શોધો...</string>
+    <string name="empty_orders">હજુ કોઈ ઓર્ડર સેવ થયો નથી.</string>
+    <string name="empty_orders_tip">નવો ઓર્ડર ટેબમાંથી પ્રથમ ઓર્ડર ઉમેરો.</string>
+    <string name="dialog_delete_title">ઓર્ડર કાઢી નાખો?</string>
+    <string name="dialog_delete_msg">શું તમે આ ઓર્ડર કાયમ માટે કાઢી નાખવા માંગો છો?</string>
+    <string name="btn_delete">કાઢી નાખો</string>
+    <string name="btn_cancel">રદ કરો</string>
+
+    <!-- Section 3: Material -->
+    <string name="sec_material_title">રો-મટીરીયલ ગણતરી</string>
+    <string name="col_item">વસ્તુ</string>
+    <string name="col_rate">દર</string>
+    <string name="col_qty">જથ્થો</string>
+    <string name="col_amount">રકમ</string>
+    <string name="lbl_total_mat_cost">કુલ રો-મટીરીયલ ખર્ચ:</string>
+    <string name="sec_ops_title">મજૂરી, મશીન અને ગાડી ભાડું (ખર્ચ)</string>
+    <string name="lbl_workers">૧) માણસોની સંખ્યા (₹200/માણસ)</string>
+    <string name="lbl_workers_total">કુલ મજૂરી</string>
+    <string name="lbl_machines">૩) મશીનની સંખ્યા (₹500/મશીન)</string>
+    <string name="lbl_machines_total">કુલ મશીન ભાડું</string>
+    <string name="lbl_vehicle">૨) ગાડી ભાડું (₹200/ટ્રીપ)</string>
+    <string name="lbl_ops_total">કુલ મજૂરી + ગાડી + મશીન:</string>
+    <string name="note_lumpsum_material">ઉચક મજૂરી પસંદ છે — રો-મટીરીયલ ખર્ચ ₹ 0 ગણાયો છે.</string>
+
+    <!-- Section 4: Dashboard -->
+    <string name="sec_dashboard_title">કુલ હિસાબ ડેશબોર્ડ</string>
+    <string name="lbl_dash_rev">કુલ આવક</string>
+    <string name="lbl_dash_mat">કુલ મટીરીયલ</string>
+    <string name="lbl_dash_ops">મજૂરી + ગાડી + મશીન</string>
+    <string name="lbl_dash_net">ચોખ્ખો નફો</string>
+    <string name="sec_monthly_mach_title">મહિનાવાર મશીન ભાડાનો રિપોર્ટ</string>
+    <string name="col_month">મહિનો</string>
+    <string name="col_orders">ઓર્ડર</string>
+    <string name="col_machines">મશીન</string>
+    <string name="col_mach_rent">મશીન ભાડું</string>
+    <string name="empty_mach_report">મશીન ભાડાનો ડેટા નથી</string>
+    <string name="sec_biz_settings_title">રસીદ લેટરહેડ વિગત (મોબાઈલ નંબર અને એડ્રેસ)</string>
+    <string name="lbl_biz_phone">સંપર્ક નંબર (દીપકભાઈ / સુરેશભાઈ / શ્રવણભાઈ)</string>
+    <string name="lbl_biz_address">એડ્રેસ (સરનામું)</string>
+
+    <!-- Receipt Modal -->
+    <string name="rec_order_no">ઓર્ડર નં:</string>
+    <string name="rec_date">તારીખ:</string>
+    <string name="rec_mat_title">જરૂરી રો-મટીરીયલ વિગત (ગ્રાહકે લાવવાનું):</string>
+    <string name="rec_col_flavor">ફ્લેવર / આઈટમ</string>
+    <string name="rec_col_price">ભાવ</string>
+    <string name="rec_col_amt">રકમ</string>
+    <string name="rec_total">કુલ રકમ:</string>
+    <string name="rec_advance">એડવાન્સ જમા:</string>
+    <string name="rec_balance">બાકી રકમ:</string>
+    <string name="btn_print">પ્રિન્ટ</string>
+    <string name="btn_whatsapp">WhatsApp</string>
+    <string name="btn_download_pdf">PDF ડાઉનલોડ</string>
+    <string name="btn_close">બંધ કરો</string>
+    <string name="btn_open_pdf">ખોલો</string>
+    <string name="msg_pdf_saved">PDF Downloads ફોલ્ડરમાં સેવ થઈ: %1$s</string>
+    <string name="msg_pdf_error">PDF સેવ કરવામાં ભૂલ આવી.</string>
+    <string name="msg_pdf_no_viewer">PDF ખોલવા માટે કોઈ એપ ઉપલબ્ધ નથી.</string>
+    <string name="msg_order_saved">ઓર્ડર સફળતાપૂર્વક સેવ થયો!</string>
+    <string name="msg_order_deleted">ઓર્ડર કાઢી નાખવામાં આવ્યો.</string>
+    <string name="msg_share_error">WhatsApp કે શેર એપ ઉપલબ્ધ નથી.</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_brand_logo">ANVI FRESH Logo</string>
+    <string name="cd_delete_order">ઓર્ડર કાઢી નાખો</string>
+    <string name="cd_pick_date">તારીખ પસંદ કરો</string>
+    <string name="cd_clear_search">શોધ સાફ કરો</string>
+    <string name="cd_edit_order">ઓર્ડર સુધારો</string>
+    <string name="btn_update_order">ઓર્ડર અપડેટ કરો</string>
+    <string name="msg_order_updated">ઓર્ડર સફળતાપૂર્વક અપડેટ થયો!</string>
+</resources>

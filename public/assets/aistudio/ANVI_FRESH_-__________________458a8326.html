@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ANVI FRESH - ડિજિટલ ઓર્ડર બુક</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', 'Inter', sans-serif;
+            background-color: #fdfaf3;
+            color: #291807;
+            padding-bottom: 84px;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .header-grad {
+            background: linear-gradient(135deg, #5c2404 0%, #8b3a00 55%, #b45309 100%);
+        }
+        .card-box {
+            background: #ffffff;
+            border: 1px solid #f2e1b3;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(139, 58, 0, 0.05);
+        }
+        .receipt-card {
+            background: #fffdf5;
+            border: 1.5px solid #e6c665;
+            border-radius: 16px;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #receipt-modal, #receipt-modal * { visibility: visible; }
+            #receipt-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Header -->
+    <header class="header-grad text-white sticky top-0 z-30 shadow-md no-print">
+        <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-amber-100 text-[#8b3a00] flex flex-col items-center justify-center shadow px-1 text-center">
+                    <i class="fa-solid fa-bowl-food text-sm leading-none"></i>
+                    <span class="text-[7px] font-extrabold leading-tight mt-0.5 text-[#8b3a00]">પોપકોર્ન &amp; મુખવાસ</span>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-wide leading-tight">ANVI FRESH</h1>
+                    <p class="text-[11px] text-amber-200 font-bold">પોપકોર્ન એન્ડ મુખવાસ • પાલનપુર</p>
+                </div>
+            </div>
+            <button type="button" onclick="resetForm()" class="bg-amber-100 hover:bg-amber-200 text-[#8b3a00] text-xs font-extrabold px-3 py-2 rounded-xl transition active:scale-95">
+                <i class="fa-solid fa-plus mr-1"></i> નવો ઓર્ડર
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-xl mx-auto px-3.5 py-4 space-y-4 no-print">
+
+        <!-- ========================================== -->
+        <!-- SECTION 1: નવો ઓર્ડર                       -->
+        <!-- ========================================== -->
+        <section id="sec-new" class="space-y-4">
+
+            <!-- Customer & Event Form -->
+            <div class="card-box p-4 space-y-3">
+                <div class="flex items-center justify-between border-b border-amber-100 pb-2">
+                    <h2 class="text-sm font-extrabold text-[#8b3a00] flex items-center gap-2">
+                        <i class="fa-solid fa-user-pen text-amber-600"></i>
+                        <span>ગ્રાહક અને પ્રસંગની વિગત</span>
+                    </h2>
+                    <span id="badge-order-no" class="text-xs font-extrabold bg-amber-100 text-[#8b3a00] px-2.5 py-0.5 rounded-lg border border-amber-300">AF-1001</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">ઓર્ડર આપનારનું નામ</label>
+                        <input type="text" id="inp-name" placeholder="દા.ત. પ્રકાશભાઈ પટેલ" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-amber-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">મોબાઈલ નંબર</label>
+                        <input type="tel" id="inp-phone" placeholder="98250 XXXXX" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-amber-600">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">પ્રસંગની તારીખ</label>
+                        <input type="date" id="inp-date" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-amber-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">સમય</label>
+                        <select id="inp-time" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold bg-white focus:outline-none focus:border-amber-600">
+                            <option value="સવારે">સવારે</option>
+                            <option value="બપોરે">બપોરે</option>
+                            <option value="સાંજે" selected>સાંજે</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">મહેમાનોની સંખ્યા (વ્યક્તિ)</label>
+                        <input type="number" id="inp-guests" value="500" min="0" oninput="recalc()" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-extrabold text-[#8b3a00] focus:outline-none focus:border-amber-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">શુભ પ્રસંગ</label>
+                        <select id="inp-event-select" onchange="document.getElementById('inp-event').value=this.value;" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold bg-white focus:outline-none focus:border-amber-600">
+                            <option value="લગ્ન પ્રસંગ">લગ્ન પ્રસંગ</option>
+                            <option value="બર્થ ડે પાર્ટી">બર્થ ડે પાર્ટી</option>
+                            <option value="દાંડિયા રાસ">દાંડિયા રાસ</option>
+                            <option value="બર્થ ડે">બર્થ ડે</option>
+                        </select>
+                        <input type="hidden" id="inp-event" value="લગ્ન પ્રસંગ">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 mb-1">સ્થળ</label>
+                    <input type="text" id="inp-venue" placeholder="દા.ત. ગણેશપુરા સમુહ લગ્ન ની વાડી પાલનપુર" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-amber-600">
+                </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">શુભ પ્રસંગ</label>
+                        <select id="inp-event-select" onchange="document.getElementById('inp-event').value=this.value;" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold bg-white focus:outline-none focus:border-amber-600">
+                            <option value="લગ્ન પ્રસંગ">લગ્ન પ્રસંગ</option>
+                            <option value="બર્થ ડે પાર્ટી">બર્થ ડે પાર્ટી</option>
+                            <option value="દાંડિયા રાસ">દાંડિયા રાસ</option>
+                            <option value="બર્થ ડે">બર્થ ડે</option>
+                        </select>
+                        <input type="hidden" id="inp-event" value="લગ્ન પ્રસંગ">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">સ્થળ</label>
+                        <input type="text" id="inp-venue" placeholder="દા.ત. ગણેશપુરા સમુહ લગ્ન ની વાડી પાલનપુર" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-semibold focus:outline-none focus:border-amber-600">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">ફ્લેવર / આઈટમ</label>
+                        <select id="inp-flavor" onchange="onFlavorChange()" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm font-bold bg-white focus:outline-none focus:border-amber-600">
+                            <option value="ક્લાસિક સોલ્ટેડ પોપકોર્ન">ક્લાસિક સોલ્ટેડ પોપકોર્ન</option>
+                            <option value="બટર મસાલા પોપકોર્ન">બટર મસાલા પોપકોર્ન</option>
+                            <option value="ચીઝ પોપકોર્ન">ચીઝ પોપકોર્ન</option>
+                            <option value="કેરેમલ પોપકોર્ન">કેરેમલ પોપકોર્ન</option>
+                            <option value="ઉચક મજૂરી">ઉચક મજૂરી</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label id="lbl-rate" class="block text-xs font-bold text-[#8b3a00] mb-1">પ્રતિ વ્યક્તિ ભાવ (₹)</label>
+                        <input type="number" id="inp-rate" value="10" min="0" step="0.5" oninput="recalc()" class="w-full rounded-xl border border-amber-400 bg-[#fff8e7] px-3 py-2 text-sm font-extrabold text-[#8b3a00] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-700 mb-1">એડવાન્સ જમા (₹)</label>
+                        <input type="number" id="inp-advance" value="0" min="0" oninput="recalc()" class="w-full rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-2 text-sm font-extrabold text-emerald-800 focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lumpsum Calculation Card (Shown in Mode 2) -->
+            <div id="box-lumpsum" class="hidden card-box p-4 bg-[#fff8e7] border-2 border-amber-500 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-[#8b3a00]">૨) ઉચક મજૂરી ગણતરી (૧ મહેમાન = ₹4)</span>
+                    <span id="tag-lumpsum-gross" class="text-xs font-extrabold bg-white text-[#8b3a00] px-2.5 py-0.5 rounded-lg border border-amber-300">₹ 2,000</span>
+                </div>
+                <div class="bg-white rounded-xl p-3 border border-amber-200 flex items-center justify-between">
+                    <span class="text-xs font-bold text-stone-700">ઉચક મજૂરી - (મજૂરી + ગાડી + મશીન):</span>
+                    <span id="val-lumpsum-net" class="text-base font-extrabold text-emerald-700">₹ 1,100</span>
+                </div>
+            </div>
+
+            <!-- Order Summary & Buttons -->
+            <div class="card-box p-4 space-y-2.5">
+                <div class="flex justify-between text-xs sm:text-sm font-bold">
+                    <span class="text-stone-600">કુલ બિલ રકમ:</span>
+                    <span id="out-rev" class="font-extrabold text-stone-900">₹ 5,000</span>
+                </div>
+                <div id="row-out-mat" class="flex justify-between text-xs sm:text-sm font-bold">
+                    <span class="text-amber-800">રો-મટીરીયલ ખર્ચ:</span>
+                    <span id="out-mat" class="font-extrabold text-amber-800">- ₹ 2,760</span>
+                </div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold">
+                    <span class="text-rose-700">મજૂરી + ગાડી + મશીન:</span>
+                    <span id="out-ops" class="font-extrabold text-rose-700">- ₹ 900</span>
+                </div>
+                <div class="bg-emerald-50 border border-emerald-300 rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+                    <span class="text-xs sm:text-sm font-extrabold text-emerald-950">ચોખ્ખો નફો (Net Profit):</span>
+                    <span id="out-profit" class="text-base font-extrabold text-emerald-700">₹ 1,340</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-2">
+                    <button type="button" onclick="openReceiptPreview()" class="py-3 px-3 rounded-xl bg-[#fff8e7] hover:bg-amber-100 text-[#8b3a00] border border-amber-500 font-extrabold text-xs sm:text-sm transition active:scale-95">
+                        <i class="fa-solid fa-receipt mr-1"></i> રસીદ જુઓ
+                    </button>
+                    <button type="button" onclick="saveOrder()" class="py-3 px-3 rounded-xl bg-[#8b3a00] hover:bg-[#6e2d00] text-white font-extrabold text-xs sm:text-sm shadow transition active:scale-95">
+                        <i class="fa-solid fa-floppy-disk mr-1"></i> ઓર્ડર સેવ કરો
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 2: ઓર્ડર બુક                       -->
+        <!-- ========================================== -->
+        <section id="sec-orders" class="hidden space-y-3">
+            <div class="card-box p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-base font-extrabold text-[#8b3a00]">સેવ કરેલા ઓર્ડર (Order Book)</h2>
+                    <span class="text-xs font-extrabold bg-amber-100 text-[#8b3a00] px-2.5 py-0.5 rounded-full" id="pill-orders-count">0 ઓર્ડર</span>
+                </div>
+                <input type="text" id="inp-search" oninput="renderOrders()" placeholder="ગ્રાહકનું નામ, મોબાઈલ કે ઓર્ડર નંબર શોધો..." class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm bg-stone-50 focus:outline-none focus:border-amber-600">
+            </div>
+            <div id="list-orders" class="space-y-3"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 3: મટીરીયલ                         -->
+        <!-- ========================================== -->
+        <section id="sec-material" class="hidden space-y-4">
+            <div class="card-box p-4 space-y-3">
+                <div class="flex items-center justify-between border-b border-amber-100 pb-2">
+                    <h2 class="text-base font-extrabold text-[#8b3a00]">રો-મટીરીયલ ગણતરી</h2>
+                    <span class="text-xs font-extrabold bg-amber-100 text-[#8b3a00] px-2.5 py-1 rounded-lg">મહેમાન: <span id="lbl-mat-guests">500</span></span>
+                </div>
+                <table class="w-full text-xs sm:text-sm border-collapse">
+                    <thead>
+                        <tr class="bg-[#fff8e7] text-[#8b3a00] font-extrabold border-b border-amber-200">
+                            <th class="py-2 px-2 text-left">વસ્તુ</th>
+                            <th class="py-2 px-2 text-right">દર</th>
+                            <th class="py-2 px-2 text-right">જથ્થો</th>
+                            <th class="py-2 px-2 text-right">રકમ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody-materials" class="divide-y divide-amber-100"></tbody>
+                </table>
+                <div class="bg-[#8b3a00] text-white rounded-xl px-4 py-2.5 flex justify-between items-center">
+                    <span class="text-xs font-bold text-amber-100">કુલ રો-મટીરીયલ ખર્ચ:</span>
+                    <span id="out-mat-total" class="text-base font-extrabold text-amber-300">₹ 2,760</span>
+                </div>
+            </div>
+
+            <!-- Labor, Machine & Vehicle Expense Card (Moved to Material Tab) -->
+            <div class="card-box p-4 bg-[#fff8e7] space-y-3">
+                <h2 class="text-sm font-extrabold text-[#8b3a00] flex items-center gap-2">
+                    <i class="fa-solid fa-people-carry-box text-amber-600"></i>
+                    <span>મજૂરી, મશીન અને ગાડી ભાડું (ખર્ચ)</span>
+                </h2>
+
+                <div class="grid grid-cols-2 gap-2.5 bg-white p-3 rounded-xl border border-amber-200">
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">૧) માણસોની સંખ્યા (₹200/માણસ)</label>
+                        <input type="number" id="inp-workers" value="1" min="0" oninput="recalc()" class="w-full rounded-lg border border-amber-300 bg-[#fff8e7] px-2.5 py-1.5 text-sm font-extrabold text-[#8b3a00]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-500 mb-1">કુલ મજૂરી</label>
+                        <div id="out-workers" class="rounded-lg bg-stone-50 border border-stone-200 px-2.5 py-1.5 text-sm font-extrabold text-stone-900">₹ 200</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 bg-white p-3 rounded-xl border border-amber-200">
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-600 mb-1">૩) મશીનની સંખ્યા (₹500/મશીન)</label>
+                        <input type="number" id="inp-machines" value="1" min="0" oninput="recalc()" class="w-full rounded-lg border border-amber-300 bg-[#fff8e7] px-2.5 py-1.5 text-sm font-extrabold text-[#8b3a00]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-stone-500 mb-1">કુલ મશીન ભાડું</label>
+                        <div id="out-machines" class="rounded-lg bg-stone-50 border border-stone-200 px-2.5 py-1.5 text-sm font-extrabold text-stone-900">₹ 500</div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-xl border border-amber-200">
+                    <label class="block text-[11px] font-bold text-stone-600 mb-1">૨) ગાડી ભાડું (₹200/ટ્રીપ)</label>
+                    <input type="number" id="inp-vehicle" value="200" min="0" oninput="recalc()" class="w-full rounded-lg border border-amber-300 px-2.5 py-1.5 text-sm font-extrabold text-[#8b3a00]">
+                </div>
+
+                <div class="bg-[#8b3a00] text-white rounded-xl px-4 py-2.5 flex items-center justify-between">
+                    <span class="text-xs font-bold text-amber-100">કુલ મજૂરી + ગાડી + મશીન:</span>
+                    <span id="out-ops-total" class="text-base font-extrabold text-amber-300">₹ 900</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- SECTION 4: હિસાબ                           -->
+        <!-- ========================================== -->
+        <section id="sec-dashboard" class="hidden space-y-4">
+            <div class="card-box p-4 space-y-3">
+                <h2 class="text-base font-extrabold text-[#8b3a00] border-b border-amber-100 pb-2">કુલ હિસાબ ડેશબોર્ડ</h2>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="bg-[#fff8e7] border border-amber-200 rounded-xl p-3">
+                        <span class="block text-[11px] font-bold text-stone-600">કુલ આવક</span>
+                        <span id="dash-rev" class="text-base font-extrabold text-[#8b3a00]">₹ 0</span>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <span class="block text-[11px] font-bold text-amber-900">કુલ મટીરીયલ</span>
+                        <span id="dash-mat" class="text-base font-extrabold text-amber-800">₹ 0</span>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+                        <span class="block text-[11px] font-bold text-rose-900">મજૂરી + ગાડી + મશીન</span>
+                        <span id="dash-ops" class="text-base font-extrabold text-rose-700">₹ 0</span>
+                    </div>
+                    <div class="bg-emerald-900 text-white rounded-xl p-3">
+                        <span class="block text-[11px] font-bold text-emerald-200">ચોખ્ખો નફો</span>
+                        <span id="dash-net" class="text-base font-extrabold text-amber-300">₹ 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-box p-4 bg-[#fff8e7] space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h3 class="text-sm font-extrabold text-[#8b3a00]">મહિનાવાર મશીન ભાડાનો રિપોર્ટ</h3>
+                    <span id="dash-mach-total" class="text-xs font-extrabold bg-[#8b3a00] text-amber-200 px-2.5 py-1 rounded-full">કુલ મશીન ભાડું: ₹ 0</span>
+                </div>
+                <div class="bg-white rounded-xl border border-amber-200 overflow-hidden">
+                    <table class="w-full text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-amber-100/80 text-[#8b3a00] font-extrabold">
+                                <th class="py-2 px-2.5 text-left">મહિનો</th>
+                                <th class="py-2 px-2 text-center">ઓર્ડર</th>
+                                <th class="py-2 px-2 text-center">મશીન</th>
+                                <th class="py-2 px-2.5 text-right">મશીન ભાડું</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-monthly-mach" class="divide-y divide-amber-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Business Letterhead Settings -->
+            <div class="card-box p-4 space-y-3">
+                <h3 class="text-sm font-extrabold text-[#8b3a00] border-b border-amber-100 pb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-store text-amber-600"></i>
+                    <span>રસીદ લેટરહેડ વિગત (મોબાઈલ નંબર અને એડ્રેસ)</span>
+                </h3>
+                <div class="space-y-2.5">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">સંપર્ક નંબર (દીપકભાઈ / સુરેશભાઈ / શ્રવણભાઈ)</label>
+                        <textarea id="biz-phone" rows="2" oninput="saveBizInfo()" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-600"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-stone-600 mb-1">એડ્રેસ (સરનામું)</label>
+                        <input type="text" id="biz-address" oninput="saveBizInfo()" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs sm:text-sm font-bold focus:outline-none focus:border-amber-600">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-amber-200 shadow-lg no-print">
+        <div class="max-w-xl mx-auto grid grid-cols-4 gap-1 px-2 py-1.5">
+            <button type="button" id="nav-new" onclick="switchTab('new')" class="flex flex-col items-center py-1.5 rounded-xl bg-[#fff8e7] text-[#8b3a00] font-extrabold">
+                <i class="fa-solid fa-circle-plus text-base"></i>
+                <span class="text-[11px] mt-0.5">નવો ઓર્ડર</span>
+            </button>
+            <button type="button" id="nav-orders" onclick="switchTab('orders')" class="relative flex flex-col items-center py-1.5 rounded-xl text-stone-600 font-bold">
+                <i class="fa-solid fa-book text-base"></i>
+                <span id="nav-badge" class="absolute top-1 right-4 bg-amber-600 text-white text-[9px] font-extrabold px-1.5 rounded-full">0</span>
+                <span class="text-[11px] mt-0.5">ઓર્ડર બુક</span>
+            </button>
+            <button type="button" id="nav-material" onclick="switchTab('material')" class="flex flex-col items-center py-1.5 rounded-xl text-stone-600 font-bold">
+                <i class="fa-solid fa-boxes-stacked text-base"></i>
+                <span class="text-[11px] mt-0.5">મટીરીયલ</span>
+            </button>
+            <button type="button" id="nav-dashboard" onclick="switchTab('dashboard')" class="flex flex-col items-center py-1.5 rounded-xl text-stone-600 font-bold">
+                <i class="fa-solid fa-chart-pie text-base"></i>
+                <span class="text-[11px] mt-0.5">હિસાબ</span>
+            </button>
+    <!-- Receipt Modal -->
+    <div id="receipt-modal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-3 overflow-y-auto" onclick="if(event.target===this) closeReceipt()">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden my-auto border border-amber-200">
+            <div class="p-5 space-y-3.5 bg-white">
+                <div class="text-center border-b border-dashed border-amber-400 pb-3">
+                    <div class="inline-flex flex-col items-center justify-center bg-[#fff8e7] border-2 border-[#8b3a00] rounded-2xl px-4 py-1.5 mb-1.5 shadow-sm">
+                        <span class="text-lg sm:text-xl font-extrabold text-[#8b3a00] tracking-wider leading-tight">ANVI FRESH</span>
+                        <span class="text-[11px] font-extrabold text-amber-800 tracking-wide">પોપકોર્ન એન્ડ મુખવાસ</span>
+                    </div>
+                    <p class="text-[11px] text-stone-500 font-semibold">શુભ પ્રસંગો માટે તાજા અને ગરમાગરમ પોપકોર્ન</p>
+                    <div id="rec-biz-meta" class="text-[11px] font-bold text-stone-800 mt-1.5 space-y-1 bg-amber-50/70 rounded-xl px-2.5 py-1.5 border border-amber-200"></div>
+                </div>
+
+                <div class="flex justify-between text-xs sm:text-sm font-extrabold text-stone-800">
+                    <div>ઓર્ડર નં: <span id="rec-no">AF-1002</span></div>
+                    <div>તારીખ: <span id="rec-date">14/12/2026</span> (<span id="rec-time">સાંજે</span>)</div>
+                </div>
+
+                <div class="receipt-card p-3.5 text-xs sm:text-sm space-y-1.5">
+                    <div><span class="text-stone-500 font-semibold">ઓર્ડર આપનારનું નામ:</span> <strong id="rec-name" class="text-stone-900">--</strong></div>
+                    <div><span class="text-stone-500 font-semibold">મોબાઈલ નંબર:</span> <strong id="rec-phone" class="text-stone-900">--</strong></div>
+                    <div><span class="text-stone-500 font-semibold">શુભ પ્રસંગ:</span> <strong id="rec-event" class="text-stone-900">--</strong></div>
+                    <div><span class="text-stone-500 font-semibold">સમય:</span> <strong id="rec-time-row" class="text-stone-900">સાંજે</strong></div>
+                    <div><span class="text-stone-500 font-semibold">સ્થળ:</span> <strong id="rec-venue" class="text-stone-900">--</strong></div>
+                    <div><span class="text-stone-500 font-semibold">મહેમાનોની સંખ્યા:</span> <strong id="rec-guests" class="text-stone-900">500 વ્યક્તિ</strong></div>
+                </div>
+
+                <!-- Raw Material List (Shown ONLY when "ઉચક મજૂરી" is selected) -->
+                <div id="rec-mat-box" class="hidden rounded-2xl border border-amber-300 bg-[#fff8e7] p-3 text-xs space-y-1.5">
+                    <div class="font-extrabold text-[#8b3a00] border-b border-amber-200 pb-1 flex items-center justify-between">
+                        <span><i class="fa-solid fa-boxes-stacked mr-1"></i> જરૂરી રો-મટીરીયલ વિગત (ગ્રાહકે લાવવાનું):</span>
+                        <span id="rec-mat-guests" class="text-[11px] bg-white px-2 py-0.5 rounded border border-amber-300">500 વ્યક્તિ</span>
+                    </div>
+                    <div id="rec-mat-list" class="grid grid-cols-2 gap-x-3 gap-y-1 pt-0.5 font-bold text-stone-800"></div>
+                </div>
+
+                <table class="w-full text-xs sm:text-sm">
+                    <thead>
+                        <tr class="text-stone-500 font-bold border-b border-stone-200">
+                            <th class="py-1.5 text-left">ફ્લેવર / આઈટમ</th>
+                            <th class="py-1.5 text-right">ભાવ</th>
+                            <th class="py-1.5 text-right">રકમ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-dashed border-stone-300">
+                            <td id="rec-item" class="py-2.5 font-extrabold text-stone-900">ક્લાસિક સોલ્ટેડ પોપકોર્ન</td>
+                            <td id="rec-rate-qty" class="py-2.5 text-right text-stone-500 font-semibold">₹4 × 500</td>
+                            <td id="rec-sub" class="py-2.5 text-right font-extrabold text-stone-900">₹ 2,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="space-y-1.5 text-xs sm:text-sm pt-1">
+                    <div class="flex justify-between font-extrabold text-stone-800">
+                        <span>કુલ રકમ:</span>
+                        <span id="rec-total">₹ 2,000</span>
+                    </div>
+                    <div class="flex justify-between font-extrabold text-emerald-700">
+                        <span>એડવાન્સ જમા:</span>
+                        <span id="rec-adv">₹ 0</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-[#8b3a00] pt-1">
+                        <span>બાકી રકમ:</span>
+                        <span id="rec-bal">₹ 2,000</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Actions -->
+            <div class="bg-stone-50 border-t border-stone-200 p-3 grid grid-cols-3 gap-2 no-print">
+                <button type="button" onclick="window.print()" class="py-2.5 px-2 rounded-xl bg-[#8b3a00] text-white font-extrabold text-xs">
+                    <i class="fa-solid fa-print mr-1"></i> પ્રિન્ટ
+                </button>
+                <button type="button" onclick="shareWhatsApp()" class="py-2.5 px-2 rounded-xl bg-emerald-600 text-white font-extrabold text-xs">
+                    <i class="fa-brands fa-whatsapp mr-1"></i> WhatsApp
+                </button>
+                <button type="button" onclick="closeReceipt()" class="py-2.5 px-2 rounded-xl bg-stone-200 text-stone-800 font-extrabold text-xs">
+                    બંધ કરો
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'anvi_fresh_orders_v3';
+        const SEQ_KEY = 'anvi_fresh_seq_v3';
+        const BIZ_KEY = 'anvi_fresh_biz_v2';
+        const DEFAULT_BIZ = {
+            phone: 'દીપકભાઈ: 9426901900 | સુરેશભાઈ: 8401250951 | શ્રવણભાઈ: 97372 23019',
+            address: '592 ઢૂંઢીયાવાડી, તાજપુરા રોડ, પાલનપુર'
+        };
+        let orderMode = 'material';
+        let orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        let bizInfo = JSON.parse(localStorage.getItem(BIZ_KEY) || 'null') || { ...DEFAULT_BIZ };
+        let activeReceipt = null;
+
+        function saveBizInfo() {
+            bizInfo = {
+                phone: document.getElementById('biz-phone').value.trim(),
+                address: document.getElementById('biz-address').value.trim()
+            };
+            localStorage.setItem(BIZ_KEY, JSON.stringify(bizInfo));
+        }
+
+        function fmt(n) {
+            return '₹ ' + Math.round(Number(n) || 0).toLocaleString('en-IN');
+        }
+
+        function fmtDate(iso) {
+            if (!iso) return '--';
+            const p = iso.split('-');
+            return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+        }
+
+        function getNextOrderNo() {
+            const seq = Number(localStorage.getItem(SEQ_KEY)) || (1001 + orders.length);
+            return 'AF-' + seq;
+        }
+
+        function switchTab(tab) {
+            ['new', 'orders', 'material', 'dashboard'].forEach(t => {
+                document.getElementById('sec-' + t).classList.toggle('hidden', t !== tab);
+                const nav = document.getElementById('nav-' + t);
+                nav.className = t === tab
+                    ? 'relative flex flex-col items-center py-1.5 rounded-xl bg-[#fff8e7] text-[#8b3a00] font-extrabold'
+                    : 'relative flex flex-col items-center py-1.5 rounded-xl text-stone-600 font-bold';
+            });
+            if (tab === 'orders') renderOrders();
+            if (tab === 'dashboard') renderDashboard();
+        }
+
+        function onFlavorChange() {
+            const flavor = document.getElementById('inp-flavor').value;
+            const rateInp = document.getElementById('inp-rate');
+            if (flavor === 'ઉચક મજૂરી') {
+                orderMode = 'lumpsum';
+                if (Number(rateInp.value) === 10) rateInp.value = 4;
+            } else {
+                orderMode = 'material';
+                if (Number(rateInp.value) === 4) rateInp.value = 10;
+            }
+            recalc();
+        }
+
+        function setOrderMode(mode) {
+            onFlavorChange();
+        }
+
+        function getMaterials(guests) {
+            const cornKg = +(guests * 0.02).toFixed(2);
+            const oilKg = +(guests * 0.006).toFixed(2);
+            const boxPc = Math.round(guests * 1);
+            const haldarKg = +(guests * 0.0005).toFixed(3);
+            const saltKg = +(guests * 0.001).toFixed(3);
+
+            const items = [
+                { name: 'મકાઈ', rate: '₹100/kg', qty: `${cornKg} kg`, cost: Math.round(cornKg * 100) },
+                { name: 'તેલ', rate: '₹200/kg', qty: `${oilKg} kg`, cost: Math.round(oilKg * 200) },
+                { name: 'બોક્સ', rate: '₹2/pc', qty: `${boxPc} નંગ`, cost: Math.round(boxPc * 2) },
+                { name: 'હળદર', rate: '₹300/kg', qty: `${haldarKg} kg`, cost: Math.round(haldarKg * 300) },
+                { name: 'મીઠું', rate: '₹20/kg', qty: `${saltKg} kg`, cost: Math.round(saltKg * 20) }
+            ];
+            return { items, total: items.reduce((s, i) => s + i.cost, 0) };
+        }
+
+        function getStats() {
+            const guests = Math.max(0, Number(document.getElementById('inp-guests').value) || 0);
+            const rate = Math.max(0, Number(document.getElementById('inp-rate').value) || 0);
+            const advance = Math.max(0, Number(document.getElementById('inp-advance').value) || 0);
+
+            const workers = Math.max(0, Number(document.getElementById('inp-workers').value) || 0);
+            const machines = Math.max(0, Number(document.getElementById('inp-machines').value) || 0);
+            const vehicle = Math.max(0, Number(document.getElementById('inp-vehicle').value) || 0);
+
+            const workerCost = workers * 200;
+            const machineCost = machines * 500;
+            const opsCost = workerCost + machineCost + vehicle;
+
+            const mat = getMaterials(guests);
+            // જો "ઉચક મજૂરી" પસંદ હોય તો રો-મટીરીયલ ખર્ચ 0 રહેશે (ફક્ત મજૂરી + મશીન + ગાડી ભાડું બાદ થશે)
+            // અને "ઉચક મજૂરી" સિવાયનું કોઈ પણ ઓપ્શન હોય તો રો-મટીરીયલ + મજૂરી + મશીન + ગાડી ભાડું બધું બાદ થશે
+            const isLumpsum = document.getElementById('inp-flavor').value === 'ઉચક મજૂરી';
+            orderMode = isLumpsum ? 'lumpsum' : 'material';
+            const matCost = isLumpsum ? 0 : mat.total;
+
+            const revenue = Math.round(guests * rate);
+            const balance = Math.max(0, revenue - advance);
+            const lumpsumNet = revenue - opsCost;
+            const profit = isLumpsum ? (revenue - opsCost) : (revenue - matCost - opsCost);
+
+            return {
+                guests, rate, advance, balance, isLumpsum,
+                workers, workerCost, machines, machineCost, vehicle, opsCost,
+                mat, matCost, revenue, lumpsumNet, profit
+            };
+        }
+
+        function recalc() {
+            const s = getStats();
+            document.getElementById('out-workers').textContent = fmt(s.workerCost);
+            document.getElementById('out-machines').textContent = fmt(s.machineCost);
+            document.getElementById('out-ops-total').textContent = fmt(s.opsCost);
+
+            document.getElementById('tag-lumpsum-gross').textContent = fmt(s.revenue);
+            document.getElementById('val-lumpsum-net').textContent = fmt(s.lumpsumNet);
+
+            document.getElementById('out-rev').textContent = fmt(s.revenue);
+            document.getElementById('row-out-mat').classList.toggle('hidden', s.isLumpsum);
+            document.getElementById('out-mat').textContent = `- ${fmt(s.matCost)}`;
+            document.getElementById('out-ops').textContent = `- ${fmt(s.opsCost)}`;
+            document.getElementById('out-profit').textContent = fmt(s.profit);
+
+            document.getElementById('lbl-mat-guests').textContent = s.guests;
+            document.getElementById('tbody-materials').innerHTML = s.mat.items.map(m => `
+                <tr>
+                    <td class="py-2 px-2 font-bold">${m.name}</td>
+                    <td class="py-2 px-2 text-right text-stone-600">${m.rate}</td>
+                    <td class="py-2 px-2 text-right font-bold text-[#8b3a00]">${m.qty}</td>
+                    <td class="py-2 px-2 text-right font-extrabold">${s.isLumpsum ? fmt(0) : fmt(m.cost)}</td>
+                </tr>
+            `).join('');
+            document.getElementById('out-mat-total').textContent = fmt(s.matCost);
+        }
+
+        function buildOrderObj() {
+            const s = getStats();
+            return {
+                id: 'id_' + Date.now(),
+                orderNo: document.getElementById('badge-order-no').textContent,
+                mode: orderMode,
+                name: document.getElementById('inp-name').value.trim() || 'ગ્રાહક',
+                phone: document.getElementById('inp-phone').value.trim(),
+                date: document.getElementById('inp-date').value || new Date().toISOString().slice(0, 10),
+                time: document.getElementById('inp-time').value || 'સાંજે',
+                event: document.getElementById('inp-event').value.trim(),
+                venue: document.getElementById('inp-venue').value.trim(),
+                flavor: document.getElementById('inp-flavor').value,
+                guests: s.guests,
+                rate: s.rate,
+                machines: s.machines,
+                machineCost: s.machineCost,
+                opsCost: s.opsCost,
+                matCost: s.matCost,
+                revenue: s.revenue,
+                advance: s.advance,
+                balance: s.balance,
+                profit: s.profit
+            };
+        }
+
+        function saveOrder() {
+            const ord = buildOrderObj();
+            orders.unshift(ord);
+            const nextSeq = (Number(localStorage.getItem(SEQ_KEY)) || 1001) + 1;
+            localStorage.setItem(SEQ_KEY, String(nextSeq));
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            document.getElementById('badge-order-no').textContent = getNextOrderNo();
+            document.getElementById('nav-badge').textContent = orders.length;
+            renderOrders();
+            renderDashboard();
+            openReceiptModal(ord);
+        }
+
+        function resetForm() {
+            document.getElementById('badge-order-no').textContent = getNextOrderNo();
+            document.getElementById('inp-name').value = '';
+            document.getElementById('inp-phone').value = '';
+            document.getElementById('inp-date').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('inp-time').value = 'સાંજે';
+            document.getElementById('inp-guests').value = 500;
+            document.getElementById('inp-venue').value = '';
+            document.getElementById('inp-flavor').value = 'ક્લાસિક સોલ્ટેડ પોપકોર્ન';
+            document.getElementById('inp-rate').value = 10;
+            document.getElementById('inp-advance').value = 0;
+            recalc();
+            switchTab('new');
+        }
+
+        function renderOrders() {
+            const q = (document.getElementById('inp-search').value || '').toLowerCase();
+            const list = orders.filter(o =>
+                (o.name || '').toLowerCase().includes(q) ||
+                (o.phone || '').toLowerCase().includes(q) ||
+                (o.orderNo || '').toLowerCase().includes(q)
+            );
+            document.getElementById('pill-orders-count').textContent = `${list.length} ઓર્ડર`;
+            document.getElementById('nav-badge').textContent = orders.length;
+
+            const box = document.getElementById('list-orders');
+            if (!list.length) {
+                box.innerHTML = `<div class="card-box p-6 text-center text-xs font-bold text-stone-500">હજુ કોઈ ઓર્ડર સેવ થયો નથી.</div>`;
+                return;
+            }
+            box.innerHTML = list.map((o, idx) => `
+                <div class="card-box p-4 space-y-2">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-xs font-extrabold bg-[#8b3a00] text-amber-200 px-2 py-0.5 rounded">${o.orderNo}</span>
+                            <span class="text-xs text-stone-500 font-bold ml-1">${fmtDate(o.date)} • ${o.time || 'સાંજે'}</span>
+                            <h3 class="text-sm font-extrabold text-stone-900 mt-1">${o.name}</h3>
+                            <p class="text-xs text-stone-500">${o.guests} વ્યક્તિ • ${o.venue || ''}</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-sm font-extrabold text-[#8b3a00]">${fmt(o.revenue)}</div>
+                            <div class="text-[11px] font-bold text-emerald-700">નફો: ${fmt(o.profit)}</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 pt-1">
+                        <button type="button" onclick="openReceiptByIndex(${idx})" class="flex-1 py-2 rounded-xl bg-[#fff8e7] border border-amber-400 text-[#8b3a00] text-xs font-extrabold">
+                            🧾 રસીદ જુઓ
+                        </button>
+                        <button type="button" onclick="deleteOrder('${o.id}')" class="py-2 px-3 rounded-xl bg-rose-50 text-rose-700 text-xs font-extrabold">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteOrder(id) {
+            orders = orders.filter(o => o.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            renderOrders();
+            renderDashboard();
+        }
+
+        function renderDashboard() {
+            const rev = orders.reduce((s, o) => s + (Number(o.revenue) || 0), 0);
+            const mat = orders.reduce((s, o) => s + (Number(o.matCost) || 0), 0);
+            const ops = orders.reduce((s, o) => s + (Number(o.opsCost) || 0), 0);
+            const net = orders.reduce((s, o) => s + (Number(o.profit) || 0), 0);
+            const machTotal = orders.reduce((s, o) => s + (Number(o.machineCost) || 0), 0);
+
+            document.getElementById('dash-rev').textContent = fmt(rev);
+            document.getElementById('dash-mat').textContent = fmt(mat);
+            document.getElementById('dash-ops').textContent = fmt(ops);
+            document.getElementById('dash-net').textContent = fmt(net);
+            document.getElementById('dash-mach-total').textContent = `કુલ મશીન ભાડું: ${fmt(machTotal)}`;
+
+            const map = {};
+            orders.forEach(o => {
+                const m = (o.date || '').slice(0, 7) || 'અન્ય';
+                if (!map[m]) map[m] = { count: 0, machines: 0, rent: 0 };
+                map[m].count += 1;
+                map[m].machines += Number(o.machines) || 0;
+                map[m].rent += Number(o.machineCost) || 0;
+            });
+
+            const keys = Object.keys(map).sort().reverse();
+            document.getElementById('tbody-monthly-mach').innerHTML = !keys.length
+                ? `<tr><td colspan="4" class="py-4 text-center text-stone-400 font-bold">મશીન ભાડાનો ડેટા નથી</td></tr>`
+                : keys.map(k => `
+                    <tr>
+                        <td class="py-2 px-2.5 font-extrabold">${k}</td>
+                        <td class="py-2 px-2 text-center font-bold">${map[k].count}</td>
+                        <td class="py-2 px-2 text-center font-extrabold text-[#8b3a00]">${map[k].machines}</td>
+                        <td class="py-2 px-2.5 text-right font-extrabold text-[#8b3a00]">${fmt(map[k].rent)}</td>
+                    </tr>
+                `).join('');
+        }
+
+        function openReceiptPreview() {
+            openReceiptModal(buildOrderObj());
+        }
+
+        function openReceiptByIndex(idx) {
+            if (orders[idx]) openReceiptModal(orders[idx]);
+        }
+
+        function openReceiptModal(o) {
+            activeReceipt = o;
+            const metaParts = [];
+            if (bizInfo.phone) metaParts.push(`<div class="leading-snug"><i class="fa-solid fa-phone text-amber-700 mr-1"></i>${bizInfo.phone}</div>`);
+            if (bizInfo.address) metaParts.push(`<div class="leading-snug"><i class="fa-solid fa-location-dot text-amber-700 mr-1"></i>${bizInfo.address}</div>`);
+            document.getElementById('rec-biz-meta').innerHTML = metaParts.join('');
+
+            document.getElementById('rec-no').textContent = o.orderNo;
+            document.getElementById('rec-date').textContent = fmtDate(o.date);
+            document.getElementById('rec-time').textContent = o.time || 'સાંજે';
+            document.getElementById('rec-time-row').textContent = o.time || 'સાંજે';
+            document.getElementById('rec-name').textContent = o.name || '--';
+            document.getElementById('rec-phone').textContent = o.phone || '--';
+            document.getElementById('rec-event').textContent = o.event || '--';
+            document.getElementById('rec-venue').textContent = o.venue || '--';
+            document.getElementById('rec-guests').textContent = `${o.guests} વ્યક્તિ`;
+            document.getElementById('rec-item').textContent = o.flavor || 'ક્લાસિક સોલ્ટેડ પોપકોર્ન';
+            document.getElementById('rec-rate-qty').textContent = `₹${o.rate} × ${o.guests}`;
+            document.getElementById('rec-sub').textContent = fmt(o.revenue);
+            document.getElementById('rec-total').textContent = fmt(o.revenue);
+            document.getElementById('rec-adv').textContent = fmt(o.advance);
+            document.getElementById('rec-bal').textContent = fmt(o.balance);
+
+            // ફક્ત "ઉચક મજૂરી" પસંદ હોય ત્યારે જ રસીદમાં રો-મટીરીયલ બતાવો
+            const isLumpsum = o.flavor === 'ઉચક મજૂરી';
+            const matBox = document.getElementById('rec-mat-box');
+            matBox.classList.toggle('hidden', !isLumpsum);
+            if (isLumpsum) {
+                const matData = getMaterials(Number(o.guests) || 0);
+                document.getElementById('rec-mat-guests').textContent = `${o.guests} વ્યક્તિ`;
+                document.getElementById('rec-mat-list').innerHTML = matData.items.map(m => `
+                    <div class="flex justify-between border-b border-amber-200/70 pb-0.5">
+                        <span class="text-stone-600">${m.name}:</span>
+                        <span class="font-extrabold text-[#8b3a00]">${m.qty}</span>
+                    </div>
+                `).join('');
+            }
+
+            document.getElementById('receipt-modal').classList.remove('hidden');
+        }
+
+        function closeReceipt() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+        }
+
+        function shareWhatsApp() {
+            const o = activeReceipt || buildOrderObj();
+            const bizLines = [
+                bizInfo.phone ? `સંપર્ક: ${bizInfo.phone}` : '',
+                bizInfo.address ? `સરનામું: ${bizInfo.address}` : ''
+            ].filter(Boolean).join('\n');
+            const isLumpsum = o.flavor === 'ઉચક મજૂરી';
+            const matText = isLumpsum
+                ? '\n*જરૂરી રો-મટીરીયલ વિગત:*\n' + getMaterials(Number(o.guests) || 0).items.map(m => `• ${m.name}: ${m.qty}`).join('\n') + '\n'
+                : '';
+            const text =
+`*ANVI FRESH*
+*(પોપકોર્ન એન્ડ મુખવાસ)*
+શુભ પ્રસંગો માટે તાજા અને ગરમાગરમ પોપકોર્ન
+${bizLines ? bizLines + '\n' : ''}
+ઓર્ડર નં: ${o.orderNo} | તારીખ: ${fmtDate(o.date)} (${o.time || 'સાંજે'})
+ઓર્ડર આપનારનું નામ: ${o.name}
+મોબાઈલ નંબર: ${o.phone || '--'}
+શુભ પ્રસંગ: ${o.event || '--'}
+સમય: ${o.time || 'સાંજે'}
+સ્થળ: ${o.venue || '--'}
+મહેમાનોની સંખ્યા: ${o.guests} વ્યક્તિ
+${matText}
+આઈટમ: ${o.flavor} (₹${o.rate} × ${o.guests})
+કુલ રકમ: ${fmt(o.revenue)}
+એડવાન્સ જમા: ${fmt(o.advance)}
+બાકી રકમ: ${fmt(o.balance)}`;
+            window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+        }
+
+        document.getElementById('inp-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('badge-order-no').textContent = getNextOrderNo();
+        document.getElementById('nav-badge').textContent = orders.length;
+        document.getElementById('biz-phone').value = bizInfo.phone || '';
+        document.getElementById('biz-address').value = bizInfo.address || '';
+        recalc();
+        renderOrders();
+        renderDashboard();
+    </script>
+</body>
+</html>

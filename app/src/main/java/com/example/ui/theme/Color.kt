@@ -1,0 +1,47 @@
+package com.example.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+// ANVI FRESH warm amber, roasted spice, cream & emerald palette
+val RoastedBrownDark = Color(0xFF5C2404)
+val RoastedBrown = Color(0xFF8B3A00)
+val RoastedBrownDeep = Color(0xFF6E2D00)
+val AmberRich = Color(0xFFB45309)
+val AmberGold = Color(0xFFD97706)
+val AmberLight = Color(0xFFFDE68A)
+val AmberSoft = Color(0xFFFEF3C7)
+val AmberBorder = Color(0xFFF2E1B3)
+val AmberReceiptBorder = Color(0xFFE6C665)
+val CreamBackground = Color(0xFFFDFAF3)
+val CreamSurface = Color(0xFFFFFFFF)
+val CreamWarmCard = Color(0xFFFFF8E7)
+val CreamReceiptCard = Color(0xFFFFFDF5)
+val EspressoText = Color(0xFF291807)
+val StoneMuted = Color(0xFF57534E)
+val StoneSubtle = Color(0xFF78716C)
+val StoneBorder = Color(0xFFD6D3D1)
+val StoneBg = Color(0xFFFAFAF9)
+
+val EmeraldDark = Color(0xFF064E3B)
+val EmeraldPrimary = Color(0xFF059669)
+val EmeraldStrong = Color(0xFF047857)
+val EmeraldSoft = Color(0xFFECFDF5)
+val EmeraldBorder = Color(0xFF6EE7B7)
+val EmeraldLightText = Color(0xFFA7F3D0)
+
+val RoseDark = Color(0xFF881337)
+val RosePrimary = Color(0xFFBE123C)
+val RoseSoft = Color(0xFFFFF1F2)
+val RoseBorder = Color(0xFFFECDD3)
+
+// Dark theme tokens (harmonious warm dark chocolate/amber palette)
+val DarkBackground = Color(0xFF1A1109)
+val DarkSurface = Color(0xFF24170D)
+val DarkSurfaceVariant = Color(0xFF332113)
+val DarkBorder = Color(0xFF523620)
+val DarkOnSurface = Color(0xFFFAEBD7)
+val DarkOnSurfaceMuted = Color(0xFFD4BFA8)
+val DarkPrimary = Color(0xFFFFB74D)
+val DarkOnPrimary = Color(0xFF471C00)
+val DarkPrimaryContainer = Color(0xFF6E2D00)
+val DarkOnPrimaryContainer = Color(0xFFFFE5B4)

@@ -1,0 +1,6 @@
+{
+  "name": "ANVI FRESH",
+  "description": "Digital order book, raw material calculator, receipt generator, and profit tracker for ANVI FRESH Popcorn & Mukhwas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
